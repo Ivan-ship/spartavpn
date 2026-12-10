@@ -1,15 +1,30 @@
 import './App.css'
-import { useState } from 'react'
+import React, { useState } from 'react'
+
+const EMAIL_REGX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function App() {
 
   const[email, setEmail] = useState('');
   const[error, setError] = useState('');
 
-  function handleLogin(){
-    if(!email.includes('@') || !email.includes('.')){
-      setError("Email не корректный!")
+  function handleLogin(event: React.FormEvent<HTMLFormElement>){
+    event.preventDefault();
+
+    const normalizedEmail = email.trim();
+
+    if(!normalizedEmail){
+      setError('Введите email!');
       return
+    }
+
+    if(!EMAIL_REGX.test(normalizedEmail)){
+      setError('Введите корректный email!');
+      return
+    }
+
+    if(EMAIL_REGX.test(normalizedEmail)){
+      alert("Успешная регистрация!");
     }
 
     setError('')
@@ -18,7 +33,7 @@ function App() {
     <div className="container">
       <div className="form">
         <h1>SpartaVpn</h1>
-        <div className="login-form">
+        <form className="login-form" onSubmit={handleLogin} noValidate>
           <h2>Вход</h2>
           <input 
             type='email' 
@@ -27,8 +42,10 @@ function App() {
             onChange={(event) => setEmail(event.target.value)}
             />
             {error && <p className='error'>{error}</p>}
-          <button className='btn' type='submit'>Войти</button>
-        </div>
+          <button 
+          className='btn' 
+          type='submit'>Войти</button>
+        </form>
       </div>
     </div>
   )
