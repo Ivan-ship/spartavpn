@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    background: radial-gradient(circle, #1F1D1B 0%, #5C3A29 100%);
+}
+
+.error {
+  color: #ff4444;
+  font-size: 13px;
+  text-align: center;
+}
