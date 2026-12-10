@@ -63,3 +63,24 @@ input{
 .btn:hover{
   transform: scale(1.05);
 }
+
+p{
+  color: rgb(112, 112, 112);
+  font: italic 13px/1.5 "Molle", sans-serif;
+  text-align: center;
+}
+
+.btn-telegram{
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  height: 40px;
+  font: italic 15px/1.5 "Roboto", sans-serif;
+  background: radial-gradient(circle, #0F0F0F 0%, #660033 100%);
+  color:white;
+  margin-bottom: 5px;
+  transition: transform 0.3s ease;
+}
+.btn-telegram:hover{
+  transform: scale(1.05);
+}
