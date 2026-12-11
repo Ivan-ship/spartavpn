@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Molle:ital@1&display=swap');
+
+.container-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+h2{
+    color: white;
+    text-align: center;
+    font: italic 20px/1.5 "Molle", sans-serif;
+}
