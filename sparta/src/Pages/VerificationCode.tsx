@@ -1,8 +1,11 @@
 import React, { useRef, useEffect, useState} from 'react'
 import './Verification.css'
+import { useNavigate } from 'react-router-dom';
 
 
 function VerificationCode(){
+    const navigate = useNavigate();
+
     const currentCode = '240978';
     const inputRef = useRef<(HTMLInputElement | null)[]>([]);
     const [code, setCode] = useState(['', '', '', '', '', '']);
@@ -36,6 +39,8 @@ function VerificationCode(){
             const nextIndex = inputRef.current[currentIndex + 1];
             nextIndex?.focus();
         }
+
+
     }
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>){
@@ -53,6 +58,21 @@ function VerificationCode(){
         }
     }
 
+    function getCurrentNumber(){
+        const isCorrect = code.every(digit => digit !== "")
+        if(!isCorrect) return '';
+        return isCurrent ? 'correct' : 'incorrect';
+    }
+
+    useEffect(() => {
+        if(isCurrent){
+            const timer = setTimeout(() => {
+                navigate("/mainpage", {state: {code: currentCode}});
+            }, 1000);
+            return () => clearTimeout(timer);
+        }
+    })
+
 
     return(
         <div className="container-code">
@@ -65,7 +85,7 @@ function VerificationCode(){
                         type='text' 
                         maxLength={1}
                         value={code[0]}
-                        className= {code[0] === currentCode[0] && code[0] !== ''? 'correct' : ''}
+                        className={getCurrentNumber()}
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                     <input 
@@ -74,7 +94,7 @@ function VerificationCode(){
                         type='text' 
                         maxLength={1}
                         value={code[1]}
-                        className= {code[1] === currentCode[0] && code[1] !== ''? 'correct' : ''}
+                        className={getCurrentNumber()}
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                     <input 
@@ -83,7 +103,7 @@ function VerificationCode(){
                         type='text' 
                         maxLength={1}
                         value={code[2]}
-                        className= {code[2] === currentCode[0] && code[2] !== ''? 'correct' : ''}
+                        className={getCurrentNumber()}
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                     <input
@@ -92,7 +112,7 @@ function VerificationCode(){
                         type='text' 
                         maxLength={1}
                         value={code[3]}
-                        className= {code[3] === currentCode[0] && code[3] !== ''? 'correct' : ''}
+                        className={getCurrentNumber()}
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                     <input
@@ -101,7 +121,7 @@ function VerificationCode(){
                         type='text' 
                         maxLength={1}
                         value={code[4]}
-                        className= {code[4] === currentCode[0] && code[4] !== ''? 'correct' : ''}
+                        className={getCurrentNumber()}
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                     <input 
@@ -110,13 +130,10 @@ function VerificationCode(){
                         type='text' 
                         maxLength={1}
                         value={code[5]}
-                        className= {code[5] === currentCode[0] && code[5] !== ''? 'correct' : ''}
+                        className={getCurrentNumber()}
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                 </div>
-                {isCurrent && (
-                    <button type="button" className="btn">Войти</button>
-                )}
             </form>
         </div>
     )

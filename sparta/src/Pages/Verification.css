@@ -33,8 +33,8 @@ input{
 }
 
 .code input.correct{
-    border: 2px solid #00ff66;
-    box-shadow: 0 0 8px #00ff66;
+    border: 2px solid #097501;
+    box-shadow: 0 0 8px #097501;
     transition: all 0.3s ease;
 }
 
@@ -43,4 +43,3 @@ input{
     box-shadow: 0 0 8px #f70e01;
     transition: all 0.3s ease;
 }
-/**/

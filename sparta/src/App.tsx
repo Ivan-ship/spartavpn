@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import LoginPage from './Pages/LoginPage'; 
 import VerificationCode from './Pages/VerificationCode';
+import MainPage from './Pages/MainPage';
 
 function App() {
   return (
@@ -11,7 +12,10 @@ function App() {
         
         {/* Страница ввода кода подтверждения */}
         <Route path="/verify" element={<VerificationCode />} />
-        
+
+        {/* Главная страница */}
+        <Route path="/mainpage" element={<MainPage/>}></Route>
+
         <Route path="*" element={<h1>404 — Страница не найдена</h1>} />
       </Routes>
     </BrowserRouter>

@@ -8,7 +8,7 @@ const EMAIL_REGX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function LoginPage() {
     const navigate = useNavigate();
 
-    const currentEmail = 'iv567@gamil.com';
+    const currentEmail = 'iv8747583@gmail.com';
 
   const[email, setEmail] = useState('');
   const[error, setError] = useState('');
