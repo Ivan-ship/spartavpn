@@ -44,17 +44,27 @@ function VerificationCode(){
     }
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>){
+        const currentIndex = Number(event.currentTarget.dataset.index);
         if(event.key == "Backspace"){
-            const currentIndex = Number(event.currentTarget.dataset.index);
-
             if(!event.currentTarget.value && currentIndex > 0){
-                const backIndex = inputRef.current[currentIndex - 1];
-
-                if(backIndex){
-                    backIndex.focus();
-                    backIndex.value = '';
-                }
+                const prevIndex = currentIndex - 1;
+                setCode(prevCode => {
+                    const newCode = [...prevCode];
+                    newCode[prevIndex] = "";
+                    return newCode;
+                });
+                inputRef.current[prevIndex]?.focus();
             }
+        }
+
+        if(event.key === "ArrowLeft" && currentIndex > 0){
+            event.preventDefault();
+            inputRef.current[currentIndex - 1]?.focus();
+        }
+
+        if(event.key === "ArrowRight" && currentIndex < code.length - 1){
+            event.preventDefault();
+            inputRef.current[currentIndex + 1]?.focus();
         }
     }
 
@@ -65,14 +75,22 @@ function VerificationCode(){
     }
 
     useEffect(() => {
-        if(isCurrent){
+        const isComplete = code.every(digit => digit !== "")
+        if(isComplete && isCurrent){
             const timer = setTimeout(() => {
                 navigate("/mainpage", {state: {code: currentCode}});
             }, 1000);
             return () => clearTimeout(timer);
         }
-    })
 
+        if(isComplete && !isCurrent){
+            const timer = setTimeout(() => {
+                setCode(['', '', '', '', '', '']);
+                inputRef.current[0]?.focus();
+            }, 700);
+            return () => clearTimeout(timer);
+        }
+    }, [code, isCurrent, navigate])
 
     return(
         <div className="container-code">

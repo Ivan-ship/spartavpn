@@ -13,7 +13,7 @@ function LoginPage() {
   const[email, setEmail] = useState('');
   const[error, setError] = useState('');
 
-  function handleLogin(event: React.FormEvent<HTMLFormElement>){
+  function handleLogin(event: React.SubmitEvent<HTMLFormElement>){
     event.preventDefault();
 
     const normalizedEmail = email.trim();
@@ -55,7 +55,8 @@ function LoginPage() {
             type='submit'>Войти</button>
 
           <p>ИЛИ</p>
-          <button 
+          <button
+            type='button' 
             className='btn-telegram'>Войти через Telegram</button>
         </form>
       </div>

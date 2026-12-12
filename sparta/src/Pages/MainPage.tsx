@@ -3,7 +3,9 @@ import './MainPage.css'
 function MainPage(){
     return(
         <div className="container-main">
-            <h2>Главная страница</h2>
+            <span className='about-user'>
+                <p>Пользователь</p>
+            </span>
         </div>
     )
 }
