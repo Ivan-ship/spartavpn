@@ -1,19 +1,70 @@
 @import url('https://fonts.googleapis.com/css2?family=Molle:ital@1&display=swap');
 
+
+.app-wrapper {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+}
+
+
 .container-main{
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    padding: 0 15px;
 }
 
 .about-user{
     display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    background-color: black;
+    border-radius: 12px;
+    width: 80%;
+    height: auto;
+    margin-top: 30px;
+    padding: 5px;
+}
+
+.user-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    border: 2px solid #d5b45b;
+    background: #454545;
+    overflow: hidden;
+}
+
+.user-info{
+    display: flex;
     flex-direction: column;
-    background: black;
-    padding: 10px;
-    margin-top: 35px;
-    margin-right: 45px;
-    margin-left: 45px;
-    border-radius: 15px;
-    width: 100%;
+    gap: 0.5px
+}
+
+.user-info p {
+    color: white;
+    font: italic 15px/1.5 "Molle", sans-serif;
+}
+
+.user-info a {
+    color: grey;
+    text-decoration: none;
+}
+
+.user-info p,
+.user-info a {
+    margin: 0;
+    padding: 0;
+    text-align: left;
 }
