@@ -25,7 +25,8 @@
     flex-direction: row;
     align-items: center;
     gap: 5px;
-    background-color: black;
+    background: linear-gradient(90deg, #000000,#000000,#021392);
+    border: 2px  solid grey;
     border-radius: 12px;
     width: 80%;
     height: auto;
@@ -67,4 +68,60 @@
     margin: 0;
     padding: 0;
     text-align: left;
+}
+
+.date-over{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(90deg, #1f2c51,#1f2c51,#000000);
+    border-radius: 12px;
+    width: 80%;
+    height: auto;
+    margin-top: 25px;
+}
+
+.date-over p{
+    font: italic 15px/1.5 "Molle", sans-serif;
+}
+
+#date-over{
+    font: italic 35px/1.5 "Molle", sans-serif;
+    color: gold;
+}
+
+
+.remove-subscribe{
+    display: flex;
+    justify-content: center;
+    background: black;
+    border: 2px solid gold;
+    margin: 15px;
+    border-radius: 12px;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.remove-subscribe:hover{
+    transform: scale(1.05);
+}
+
+.remove-subscribe img{
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    background-image: none;
+    align-items: center;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.remove-subscribe h2{
+    color: white;
+    font-size: 14px;
+}
+
+.remove-subscribe p{
+    font-size: 14px;
 }
