@@ -1,5 +1,5 @@
 import './LoginPage.css'
-import React, { useState } from 'react'
+import React, { useState} from 'react'
 import { useNavigate } from 'react-router-dom';
 
 
@@ -7,13 +7,13 @@ const EMAIL_REGX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function LoginPage() {
     const navigate = useNavigate();
-
-    const currentEmail = 'iv8747583@gmail.com';
+    const API = import.meta.env.VITE_SPARTA_API;
 
   const[email, setEmail] = useState('');
   const[error, setError] = useState('');
+  const[loading, setLoading] = useState(false);
 
-  function handleLogin(event: React.SubmitEvent<HTMLFormElement>){
+  async function handleLogin(event: React.SubmitEvent<HTMLFormElement>){
     event.preventDefault();
 
     const normalizedEmail = email.trim();
@@ -29,14 +29,43 @@ function LoginPage() {
     }
 
     setError('')
-
-    if(normalizedEmail === currentEmail){
-        navigate("/verify", {state: {email: normalizedEmail}});
-    }else{
-        setError('Не верный email!');
-    }
     
+    try{
+      setLoading(true)
+
+      const response = await fetch(`${API}/user-email`, {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: normalizedEmail})
+      })
+
+      const data = await response.json();
+      if(!response.ok){
+        throw new Error(
+          typeof data.detail === 'string'
+          ? data.detail : "Ошибка на сервере"
+        )
+      }
+
+      if(!data.user_found){
+        setError(data.message);
+        return;
+      }
+
+      navigate('/verify', {
+        state: {email: data.user.email}
+      })
+    }catch(err){
+      if(err instanceof Error){
+        setError(err.message);
+      }else{
+        setEmail("Ошибка соединения!")
+      }
+    }finally{
+      setLoading(false)
+    }
   }
+
   return(
     <div className="container">
       <div className="form">
