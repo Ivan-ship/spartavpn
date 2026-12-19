@@ -1,23 +1,76 @@
 import React, { useRef, useEffect, useState} from 'react'
 import './Verification.css'
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 
 function VerificationCode(){
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const currentCode = '240978';
+    const API = import.meta.env.VITE_SPARTA_API;
+    const email = location.state?.email;
+
     const inputRef = useRef<(HTMLInputElement | null)[]>([]);
+    const isSubmitting = useRef(false);
+
     const [code, setCode] = useState(['', '', '', '', '', '']);
-    const isCurrent = code.join('') === currentCode;
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        const input = inputRef.current[0];
-        if(input){
-            input.focus();
-            input.setSelectionRange(0, 0);
+        if(!email){
+            navigate("/");
         }
+    }, [email, navigate]);
+
+    useEffect(() =>{
+        inputRef.current[0]?.focus();
     }, []);
+
+    //Отправка запроса на backend для проверки кода
+    async function verifyCode(enteredCode: string){
+        if(isSubmitting.current) return;
+
+        isSubmitting.current = true;
+        setLoading(true);
+        setError('');
+
+        try{
+            const response = await fetch(`${API}/verify-email`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    code: enteredCode
+                })
+            });
+
+            const data = await response.json();
+
+            if(!response.ok){
+                throw new Error(
+                typeof data.detail === 'string'
+                    ? data.detail : "Неверный код!"
+                )
+            }
+
+            navigate('/mainpage');
+
+        }catch(err){
+            if(err instanceof Error){
+                setError(err.message);
+            }else{
+                setError('Ошибка соединения с сервером!')
+            }
+            setCode(['', '', '', '', '', '']);
+            inputRef.current[0]?.focus();
+        }finally{
+            setLoading(false);
+            isSubmitting.current = false;
+        }
+    }
 
     function handleChange(event: React.ChangeEvent<HTMLInputElement>){
         const enteredCode = event.target.value;
@@ -33,11 +86,12 @@ function VerificationCode(){
             const newCode = [...prevCode];
             newCode[currentIndex] = enteredCode;
             return newCode;
-        })
+        });
+
+        setError('');
 
         if(enteredCode){
-            const nextIndex = inputRef.current[currentIndex + 1];
-            nextIndex?.focus();
+            inputRef.current[currentIndex + 1]?.focus();
         }
 
 
@@ -68,30 +122,17 @@ function VerificationCode(){
         }
     }
 
-    function getCurrentNumber(){
-        const isCorrect = code.every(digit => digit !== "")
-        if(!isCorrect) return '';
-        return isCurrent ? 'correct' : 'incorrect';
-    }
-
     useEffect(() => {
-        const isComplete = code.every(digit => digit !== "")
-        if(isComplete && isCurrent){
-            const timer = setTimeout(() => {
-                navigate("/mainpage", {state: {code: currentCode}});
-            }, 1000);
-            return () => clearTimeout(timer);
-        }
+        const isComplete = code.every(digit => digit !== '');
 
-        if(isComplete && !isCurrent){
-            const timer = setTimeout(() => {
-                setCode(['', '', '', '', '', '']);
-                inputRef.current[0]?.focus();
-            }, 700);
-            return () => clearTimeout(timer);
+        if(isComplete){
+            verifyCode(code.join(''));
         }
-    }, [code, isCurrent, navigate])
+    }, [code]);
 
+    function getCurrentNumber(){
+        return error ? 'incorrect' : '';
+    }
     return(
         <div className="container-code">
             <form>
@@ -152,6 +193,8 @@ function VerificationCode(){
                         onChange={handleChange}
                         onKeyDown={handleKeyDown}></input>
                 </div>
+                {error && <p className='error'>{error}</p>}
+                {loading && <p>Проверяем...</p>}
             </form>
         </div>
     )

@@ -1,6 +1,6 @@
 import './LoginPage.css'
 import React, { useState} from 'react'
-import { useNavigate } from 'react-router-dom';
+import { useNavigate} from 'react-router-dom';
 
 
 const EMAIL_REGX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -53,13 +53,13 @@ function LoginPage() {
       }
 
       navigate('/verify', {
-        state: {email: data.user.email}
+        state: {email: normalizedEmail}
       })
     }catch(err){
       if(err instanceof Error){
         setError(err.message);
       }else{
-        setEmail("Ошибка соединения!")
+        setError("Ошибка соединения!")
       }
     }finally{
       setLoading(false)
