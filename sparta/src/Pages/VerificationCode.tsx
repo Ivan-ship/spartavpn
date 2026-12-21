@@ -16,6 +16,7 @@ function VerificationCode(){
     const [code, setCode] = useState(['', '', '', '', '', '']);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [isVerified, setIsVerified] = useState(false);
 
     useEffect(() => {
         if(!email){
@@ -49,13 +50,15 @@ function VerificationCode(){
 
             const data = await response.json();
 
-            if(!response.ok){
+            if(!response.ok || data.success !== true){
                 throw new Error(
                 typeof data.detail === 'string'
                     ? data.detail : "Неверный код!"
-                )
+                );
             }
 
+            setIsVerified(true);
+            await new Promise(resolve => setTimeout(resolve, 700));
             navigate('/mainpage');
 
         }catch(err){
@@ -131,7 +134,10 @@ function VerificationCode(){
     }, [code]);
 
     function getCurrentNumber(){
-        return error ? 'incorrect' : '';
+        if(isVerified) return 'correct';
+        if(error) return 'incorrect';
+
+        return '';
     }
     return(
         <div className="container-code">
