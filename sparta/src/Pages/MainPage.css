@@ -4,7 +4,6 @@
 .app-wrapper {
     width: 100%;
     min-height: 100vh;
-
     display: flex;
     justify-content: center;
 }
@@ -13,7 +12,7 @@
 .container-main{
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
     max-width: 430px;
     min-height: 100vh;
@@ -27,11 +26,11 @@
     gap: 5px;
     background: linear-gradient(90deg, #000000,#000000,#021392);
     border: 2px  solid grey;
-    border-radius: 12px;
-    width: 80%;
+    border-radius: 29px;
+    width: 100%;
     height: auto;
     margin-top: 30px;
-    padding: 5px;
+    padding: 8px 16px 8px 12px;
 }
 
 .user-icon{
@@ -77,12 +76,13 @@
     flex-direction: column;
     background: linear-gradient(90deg, #1f2c51,#1f2c51,#000000);
     border-radius: 12px;
-    width: 80%;
+    width: 100%;
     height: auto;
     margin-top: 25px;
 }
 
 .date-over p{
+    margin-top: 5px;
     font: italic 15px/1.5 "Molle", sans-serif;
 }
 
@@ -94,10 +94,13 @@
 
 .remove-subscribe{
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    width: 95%;
     background: black;
     border: 2px solid gold;
-    margin: 15px;
+    margin: 15px 0;
     border-radius: 12px;
     padding: 10px;
     transition: transform 0.3s ease;
@@ -118,10 +121,14 @@
 }
 
 .remove-subscribe h2{
+    display: flex;
+    align-items: center;
     color: white;
-    font-size: 14px;
+    font: bold 14px "Molle", sans-serif;
 }
 
 .remove-subscribe p{
-    font-size: 14px;
+    font: italic 14px/0.5 "Molle", sans-serif;
+    display: flex;
+    align-items: center;
 }
