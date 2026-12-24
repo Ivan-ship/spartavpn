@@ -13,7 +13,7 @@ function App() {
         {/* Страница ввода кода подтверждения */}
         <Route path="/verify" element={<VerificationCode />} />
 
-        {/* Главная страница */}
+        {/* Личный кабинет */}
         <Route path="/mainpage" element={<MainPage/>}></Route>
 
         <Route path="*" element={<h1>404 — Страница не найдена</h1>} />

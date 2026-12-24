@@ -88,6 +88,8 @@ function LoginPage() {
             type='button' 
             className='btn-telegram'>Войти через Telegram</button>
         </form>
+
+        {loading && <p>Отправка кода..</p>}
       </div>
     </div>
   )

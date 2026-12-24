@@ -59,7 +59,9 @@ function VerificationCode(){
 
             setIsVerified(true);
             await new Promise(resolve => setTimeout(resolve, 700));
-            navigate('/mainpage');
+            navigate('/mainpage',{
+                state: {email}
+            });
 
         }catch(err){
             if(err instanceof Error){
