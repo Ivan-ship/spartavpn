@@ -3,8 +3,8 @@ import remove from '../assets/remove.png'
 import { useState, useEffect} from 'react';
 import { useLocation } from 'react-router-dom';
 import { Mail } from 'lucide-react';
-import { QRCodeSVG } from "qrcode.react";
 import { Copy, QrCode } from "lucide-react";
+import QrModal from './QrModal';
 
 interface User {
     first_name: string;
@@ -23,6 +23,9 @@ function MainPage(){
     const[error, setError] = useState('');
 
     const url = 'https://kwork.ru/buyer'
+    const[showQr, setShowQr] = useState(false);
+
+    const[copy, setCopy] = useState(false);
 
     useEffect(() =>{
         async function getUser(){
@@ -63,6 +66,19 @@ function MainPage(){
         }
         getUser();
     }, [API, email]);
+
+    //Копирование ссылки
+    const copyLink = async () =>{
+        try{
+            await navigator.clipboard.writeText(url);
+            setCopy(true);
+
+            setTimeout(() => { setCopy(false);}, 2000);
+        }catch(error)
+        {
+            console.error("Ошибка копирования", error);
+        }
+    }
     return(
         <div className="app-wrapper">
             <div className="container-main">
@@ -101,7 +117,7 @@ function MainPage(){
                     <div className="subscribe-link">
 
                         <span className='qr-code'>
-                            <button className='qr-button'>
+                            <button className='qr-button' onClick={() => setShowQr(true)}>
                                 <QrCode size={25}/>
                             </button>
                         </span>
@@ -111,13 +127,25 @@ function MainPage(){
                         </div>
                         
                         <span className='copy'>
-                            <button className='copy-button'>
-                                <Copy size={25}/>
+                            <button className='copy-button' onClick={copyLink}>
+                                <Copy size={23}/>
                             </button>
+                            {copy && (
+                                <div className="copy-message">
+                                    Ссылка скопирована
+                                </div>
+                            )}
                         </span>
                     </div>
+
                 </span>
             </div>
+            {showQr && (
+                        <QrModal
+                            url={url}
+                            onClose={() => setShowQr(false)}
+                        />
+                    )}
         </div>
     )
 }

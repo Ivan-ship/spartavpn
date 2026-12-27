@@ -209,3 +209,37 @@
     border-color: #d5b45b;
     cursor: pointer;
 }
+
+.copy-message {
+    position: fixed;
+
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: #f5bd3d;
+    color: #111;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    padding: 12px 28px;
+    border-radius: 30px;
+
+    white-space: nowrap;
+    z-index: 9999;
+
+    animation: notification-show 0.25s ease;
+}
+
+@keyframes notification-show {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
