@@ -2,6 +2,9 @@ import './MainPage.css'
 import remove from '../assets/remove.png'
 import { useState, useEffect} from 'react';
 import { useLocation } from 'react-router-dom';
+import { Mail } from 'lucide-react';
+import { QRCodeSVG } from "qrcode.react";
+import { Copy, QrCode } from "lucide-react";
 
 interface User {
     first_name: string;
@@ -18,6 +21,8 @@ function MainPage(){
 
     const[user, setUser] = useState<User | null>(null);
     const[error, setError] = useState('');
+
+    const url = 'https://kwork.ru/buyer'
 
     useEffect(() =>{
         async function getUser(){
@@ -85,6 +90,32 @@ function MainPage(){
                             <p>Выбрать срок и оплатить</p>
                     </div>
                     </span>
+                </span>
+
+                <span className='subscribe'>
+                    <div className="sub-title">
+                        <Mail size={20} strokeWidth={1.7} color='grey'></Mail>
+                        <p>Подписочная ссылка</p>
+                    </div>
+
+                    <div className="subscribe-link">
+
+                        <span className='qr-code'>
+                            <button className='qr-button'>
+                                <QrCode size={25}/>
+                            </button>
+                        </span>
+
+                        <div className="url-link">
+                            <span>{url}</span>
+                        </div>
+                        
+                        <span className='copy'>
+                            <button className='copy-button'>
+                                <Copy size={25}/>
+                            </button>
+                        </span>
+                    </div>
                 </span>
             </div>
         </div>
