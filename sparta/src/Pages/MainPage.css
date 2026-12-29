@@ -271,6 +271,7 @@
     min-height: 5vh;
     justify-content: center;
     align-items: center;
+    z-index: 1000;
 }
 
 .buttons{
@@ -292,11 +293,24 @@
     border: 1px solid transparent;
     border-radius: 10px;
     padding: 8px 12px;
+    position: relative;
+    isolation: isolate;
+    cursor: pointer;
 }
 
-.home-page.active{
-    background: #292929;
+
+.buttons button.active{
     color: #f5bd3d;
-    border: 1px solid #f5bd3d;
-    cursor: pointer;
+}
+
+.buttons button.active::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #292929;
+    border: 1px solid #777;
+    border-radius: 12px;
+    box-shadow: 0 0 8px #777;
+    z-index: -1;
+    pointer-events: none;
 }

@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import LoginPage from './Pages/LoginPage'; 
 import VerificationCode from './Pages/VerificationCode';
 import MainPage from './Pages/MainPage';
+import InfoPage from './Pages/InfoPage';
+import Layout from './Pages/Layout';
 
 function App() {
   return (
@@ -14,7 +16,11 @@ function App() {
         <Route path="/verify" element={<VerificationCode />} />
 
         {/* Личный кабинет */}
-        <Route path="/mainpage" element={<MainPage/>}></Route>
+        <Route element={<Layout/>}>
+          <Route path="/mainpage" element={<MainPage/>}></Route>
+
+          <Route path="/info" element={<InfoPage/>}></Route>
+        </Route>
 
         <Route path="*" element={<h1>404 — Страница не найдена</h1>} />
       </Routes>

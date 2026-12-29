@@ -1,9 +1,9 @@
 import "./MainPage.css";
 import remove from "../assets/remove.png";
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation} from "react-router-dom";
 import { Mail } from "lucide-react";
-import { Copy, QrCode, House, Info, Headset } from "lucide-react";
+import { Copy, QrCode, Info} from "lucide-react";
 import QrModal from "./QrModal";
 
 interface User {
@@ -14,6 +14,7 @@ interface User {
 }
 
 function MainPage() {
+
   const location = useLocation();
   const email = location.state?.email;
 
@@ -26,6 +27,8 @@ function MainPage() {
   const [showQr, setShowQr] = useState(false);
 
   const [copy, setCopy] = useState(false);
+
+
 
   useEffect(() => {
     async function getUser() {
@@ -144,22 +147,7 @@ function MainPage() {
           </div>
         </span>
 
-        <div className="button-bar">
-          <span className="buttons">
-            <button className="home-page active">
-              <House />
-            </button>
 
-            <button className="info-page active">
-              <Info />
-            </button>
-
-            <button className="sub-page">
-              <Headset />
-            </button>
-
-          </span>
-        </div>
       </div>
       {showQr && <QrModal url={url} onClose={() => setShowQr(false)} />}
     </div>
