@@ -167,6 +167,7 @@
     justify-content: space-between;
     gap: 8px;
     width: 100%;
+    margin-top: 10px;
 }
 
 .qr-button,
@@ -257,4 +258,45 @@
 
 .info-tip p{
     font-size: 14px;
+}
+
+.button-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    background-color: #191919fa;
+    min-height: 5vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttons{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 430px;
+    margin: 10px;
+    
+}
+
+.home-page,
+.info-page,
+.sub-page{
+    background: none;
+    border: none;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.home-page.active{
+    background: #292929;
+    color: #f5bd3d;
+    border: 1px solid #f5bd3d;
+    cursor: pointer;
 }

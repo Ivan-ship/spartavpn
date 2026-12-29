@@ -146,17 +146,18 @@ function MainPage() {
 
         <div className="button-bar">
           <span className="buttons">
-            <button className="home-page">
+            <button className="home-page active">
               <House />
             </button>
 
-            <button className="info-page">
+            <button className="info-page active">
               <Info />
             </button>
 
             <button className="sub-page">
               <Headset />
             </button>
+
           </span>
         </div>
       </div>
