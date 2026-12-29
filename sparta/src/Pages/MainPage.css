@@ -144,6 +144,11 @@
     padding: 7px;
 }
 
+.sub-container{
+    border-bottom: 1px solid black;
+    padding-bottom: 16px;
+}
+
 .sub-title{
     display: flex;
     align-items: center;
@@ -242,4 +247,14 @@
         opacity: 1;
         transform: translate(-50%, 0);
     }
+}
+
+.info-tip{
+    display: flex;
+    margin-top: 10px;
+    gap: 2px;
+}
+
+.info-tip p{
+    font-size: 14px;
 }
